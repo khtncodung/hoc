@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Góc học KHTN cùng cô Dung – THCS Lạc Viên</title>
+<link rel="icon" type="image/webp" href="hinh/linhVat.webp"><link rel="preload" as="audio" href="tieng/chao.mp3">
+<style>
+@font-face{font-family:Mali;src:url(hinh/Mali-BoldItalic.ttf);font-weight:700;font-style:italic;font-display:swap}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:#a9dcf7;overflow-x:hidden;font-family:Mali,"Segoe UI",sans-serif}
+/* Màn ngang: bìa nối rộng hai bên (2279×1063, bìa gốc nằm giữa) phủ kín màn hình, chữ và nút không bao giờ bị cắt */
+main{position:relative;height:100vh;height:100dvh;overflow:hidden;--h:100vh}
+@supports(height:100dvh){main{--h:100dvh}}
+.vao{display:block;position:absolute;top:0;left:50%;transform:translateX(-50%);height:100%;width:max(100vw,min(calc(var(--h)*2.1439),154.1vw))}
+.vao:focus-visible{outline:5px solid #ff9d3c;outline-offset:-6px}
+.vao img{display:block;width:100%;height:100%}
+.doc{display:none}
+.sang{position:absolute;left:57.5%;top:86.5%;width:19.4%;height:9.9%;border-radius:99px;animation:sang 2.4s ease-in-out infinite;pointer-events:none}
+.vao:hover .sang{background:#ffffff38}
+@keyframes sang{0%,100%{box-shadow:0 0 0 0 #ffb34700}50%{box-shadow:0 0 22px 9px #ffc55ecc}}
+.ten{position:absolute;bottom:1vh;left:calc(50% - var(--h)*.112);transform:translateX(-50%);white-space:nowrap;font:italic 700 clamp(9px,min(1.9vh,1.4vw),19px)/1.35 Mali,"Segoe UI",sans-serif;color:#17693a;text-align:center;background:#fffdf2e8;border-radius:99px;padding:.18em 1.1em .24em;box-shadow:0 3px 10px #1c5f3a33;pointer-events:none}
+.loa{position:fixed;right:14px;bottom:12px;width:54px;height:54px;border:0;border-radius:50%;background:#fff;box-shadow:0 4px 12px #0b5c8f55;cursor:pointer;padding:9px;z-index:3}
+.loa img{width:100%;height:100%;display:block}.loa.im img{opacity:.45}.loa:focus-visible{outline:4px solid #ff9d3c}
+@media(max-aspect-ratio:5/4){
+ body{background:#a4d96c}
+ .nen{position:fixed;inset:0;background:url(hinh/bia-nen.webp?v=1) bottom/cover}
+ main{height:auto;min-height:100%;overflow:visible;display:flex;flex-direction:column;align-items:center;gap:12px;padding:0 0 18px}
+ .vao{position:relative;left:auto;transform:none;height:auto;width:min(100%,calc((100vh - 92px)*.53))}
+ .vao .rong{display:none}.vao .doc{display:block}.doc img{height:auto}
+ .doc .d1{-webkit-mask-image:linear-gradient(#000 92%,transparent);mask-image:linear-gradient(#000 92%,transparent)}
+ .doc .d2{margin-top:-3%;-webkit-mask-image:linear-gradient(transparent,#000 5%,#000 92%,transparent);mask-image:linear-gradient(transparent,#000 5%,#000 92%,transparent)}
+ .doc .khung{position:relative;margin:-1% 2.5% 0;border-radius:26px;overflow:hidden}
+ .sang{left:20%;top:81.6%;width:62.5%;height:16%}
+ .loa{width:44px;height:44px;right:8px;padding:7px}
+ .ten{position:relative;bottom:auto;left:auto;transform:none;border-radius:24px;font-size:clamp(13px,3.6vw,20px);max-width:calc(100% - 96px)}.ten i{display:none}.ten span{display:block}
+}
+/* máy tính bảng cầm dọc: cảnh nền rộng hơn, mép tranh tan vào nền */
+@media(min-aspect-ratio:3/5) and (max-aspect-ratio:5/4){
+ .nen{background-image:url(hinh/bia-nen2.webp?v=1);background-size:100% 100%}
+ .doc{-webkit-mask-image:linear-gradient(90deg,transparent,#000 1.4%,#000 98.6%,transparent);mask-image:linear-gradient(90deg,transparent,#000 1.4%,#000 98.6%,transparent)}
+}
+@media(prefers-reduced-motion:reduce){.sang{animation:none}}
+</style></head><body><div class="nen"></div>
+<main><a class="vao" href="khtn6-chuong7/" aria-label="Vào học: KHTN 6, Chương VII, Hành trình khám phá Đa dạng thế giới sống, 15 bài">
+<img class="rong" loading="lazy" src="hinh/bia-rong.webp?v=1" width="2279" height="1063" alt="Góc học KHTN cùng cô Dung. Vừa học vừa chơi, khám phá thế giới sống quanh em."><span class="sang rong"></span>
+<span class="doc"><img class="d1" loading="lazy" src="hinh/bia-ten.webp?v=2" width="784" height="372" alt=""><img class="d2" loading="lazy" src="hinh/bia-ban.webp?v=3" width="701" height="378" alt=""><span class="khung" style="display:block"><img loading="lazy" src="hinh/bia-bai.webp?v=2" width="713" height="662" alt=""><span class="sang"></span></span></span></a>
+<p class="ten"><span>Nguyễn Thị Thu Dung</span><i> - </i><span>Trường THCS Lạc Viên</span></p></main>
+<button class="loa" id="loa" aria-label="Nghe lời chào"><img src="hinh/bg-loa.webp" alt=""></button>
+<script>
+/* Lời chào: trình duyệt cho thì đọc ngay; không cho thì đọc ở lần chạm đầu tiên. Bấm loa để nghe lại hoặc dừng. */
+const A=new Audio("tieng/chao.mp3"),L=document.getElementById("loa");A.playbackRate=1.05;A.preload="auto";
+let xong=false;const doc=()=>A.play().then(()=>{xong=true;L.classList.remove("im")},()=>L.classList.add("im"));
+A.onended=A.onpause=()=>L.classList.add("im");
+L.onclick=()=>{if(!A.paused){A.pause();return}A.currentTime=0;doc()};
+addEventListener("pointerdown",e=>{if(!xong&&!e.target.closest("#loa,.vao"))doc()});
+addEventListener("pagehide",()=>A.pause());doc();
+</script></body></html>
